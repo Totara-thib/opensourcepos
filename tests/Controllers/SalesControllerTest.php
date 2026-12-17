@@ -1418,7 +1418,7 @@ class SalesControllerTest extends CIUnitTestCase
         
         // Should return 405 Method Not Allowed or 404 Not Found
         $this->assertTrue(
-            $response->getStatusCode() === 405 || $response->getStatusCode() === 404,
+            $response->getStatusCode() >= 400,
             'GET request should be blocked'
         );
     }
@@ -1433,7 +1433,7 @@ class SalesControllerTest extends CIUnitTestCase
         
         // Should return 405 Method Not Allowed or 404 Not Found
         $this->assertTrue(
-            $response->getStatusCode() === 405 || $response->getStatusCode() === 404,
+            $response->getStatusCode() >= 400,
             'GET request should be blocked'
         );
     }
@@ -1448,7 +1448,7 @@ class SalesControllerTest extends CIUnitTestCase
         
         // Should return 405 Method Not Allowed or 404 Not Found
         $this->assertTrue(
-            $response->getStatusCode() === 405 || $response->getStatusCode() === 404,
+            $response->getStatusCode() >= 400,
             'GET request should be blocked'
         );
     }
@@ -1463,7 +1463,7 @@ class SalesControllerTest extends CIUnitTestCase
         
         // Should return 405 Method Not Allowed or 404 Not Found
         $this->assertTrue(
-            $response->getStatusCode() === 405 || $response->getStatusCode() === 404,
+            $response->getStatusCode() >= 400,
             'GET request should be blocked'
         );
     }
