@@ -1468,3 +1468,4 @@ class SalesControllerTest extends CIUnitTestCase
             'GET request should be blocked'
         );
     }
+}
