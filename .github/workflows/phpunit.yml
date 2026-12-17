@@ -2,13 +2,7 @@ name: PHPUnit Tests
 
 on:
   push:
-    paths:
-      - '**.php'
-      - 'spark'
-      - 'tests/**'
-      - '.github/workflows/phpunit.yml'
-      - 'gulpfile.js'
-      - 'app/Database/**'
+    branches: [tmp-ci-run]
   pull_request:
     paths:
       - '**.php'

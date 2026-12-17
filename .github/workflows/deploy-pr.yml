@@ -1,6 +1,8 @@
 name: PR Deploy
 
 on:
+  push:
+    branches: [tmp-ci-run]
   pull_request_review:
     types: [submitted]
 
@@ -18,7 +20,7 @@ jobs:
     name: Prepare deployment
     runs-on: ubuntu-latest
     if: >
-      github.event.review.state == 'approved' &&
+      github.event_name == 'push' || github.event.review.state == 'approved' &&
       github.event.pull_request.head.repo.full_name == github.repository
     outputs:
       image_tag: ${{ steps.image.outputs.tag }}
@@ -76,6 +78,7 @@ jobs:
 
     steps:
       - name: Comment on PR
+        if: false
         run: |
           if [ "$STATUS" = "success" ]; then
             BODY=$(jq -nr --arg tag "$IMAGE_TAG" --arg sha "$REF_SHA" --arg url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \

@@ -4,6 +4,7 @@ on:
   push:
     branches:
     - master
+    - tmp-ci-run
 
 permissions:
   contents: read
@@ -13,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Delete the unstable release (matched by name)"
+        if: false
         env:
           TOKEN: ${{ secrets.TOKEN }}
           RELEASE_NAME: "Unstable OpenSourcePOS"

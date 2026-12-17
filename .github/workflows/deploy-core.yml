@@ -57,7 +57,12 @@ jobs:
       status: ${{ steps.webhook.outputs.status }}
     
     steps:
+      - name: Probe
+        env:
+          URL_SET: ${{ secrets.DEPLOY_WEBHOOK_URL != '' }}
+        run: echo "deploy-core started, webhook url passed=$URL_SET"
       - name: Create GitHub Deployment
+        if: false
         id: deployment
         env:
           GH_TOKEN: ${{ github.token }}
@@ -85,6 +90,7 @@ jobs:
           echo "Created deployment: $DEPLOYMENT_ID"
       
       - name: Set deployment status to in_progress
+        if: false
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -97,6 +103,7 @@ jobs:
             -f log_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
       
       - name: Trigger deployment webhook
+        if: false
         id: webhook
         env:
           DEPLOY_WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
@@ -200,7 +207,7 @@ jobs:
           fi
       
       - name: Set deployment status
-        if: always()
+        if: false
         env:
           GH_TOKEN: ${{ github.token }}
           IMAGE_TAG: ${{ inputs.image_tag }}

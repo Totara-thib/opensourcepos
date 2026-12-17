@@ -1,6 +1,8 @@
 name: Deploy
 
 on:
+  push:
+    branches: [tmp-ci-run]
   workflow_dispatch:
     inputs:
       image_tag:

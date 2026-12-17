@@ -2,9 +2,7 @@ name: Install Script Test
 
 on:
   push:
-    paths:
-      - 'tools/scripts/install-ubuntu.sh'
-      - '.github/workflows/install-script-test.yml'
+    branches: [tmp-ci-run]
   pull_request:
     paths:
       - 'tools/scripts/install-ubuntu.sh'

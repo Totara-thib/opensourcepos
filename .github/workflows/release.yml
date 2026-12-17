@@ -18,6 +18,8 @@ name: Release
 #        - commit + push
 
 on:
+  push:
+    branches: [tmp-ci-run]
   workflow_dispatch:
     inputs:
       next_bump:
@@ -42,10 +44,11 @@ jobs:
   release:
     name: Cut release and bump next version
     runs-on: ubuntu-22.04
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/tmp-ci-run'
 
     steps:
       - name: Checkout
+        if: false
         uses: actions/checkout@v6.1.0
         with:
           fetch-depth: 0
@@ -55,6 +58,7 @@ jobs:
           token: ${{ secrets.TOKEN }}
 
       - name: Install git-cliff
+        if: false
         run: |
           V=2.14.2
           curl -sLSfL "https://github.com/orhun/git-cliff/releases/download/v${V}/git-cliff-${V}-x86_64-unknown-linux-musl.tar.gz" -o /tmp/cliff.tar.gz
@@ -64,6 +68,7 @@ jobs:
           git cliff --version
 
       - name: Determine version
+        if: false
         id: version
         run: |
           APP_VERSION=$(grep "application_version" app/Config/App.php | sed "s/.*= '\(.*\)';/\1/g")
@@ -87,6 +92,7 @@ jobs:
           echo "Releasing $TARGET (previous release: $BASE)"
 
       - name: Generate changelog section
+        if: false
         run: |
           git cliff --config cliff.toml \
             --tag "${{ steps.version.outputs.target }}" \
@@ -98,6 +104,7 @@ jobs:
           head -5 /tmp/section.md
 
       - name: Insert into CHANGELOG.md
+        if: false
         run: |
           TARGET="${{ steps.version.outputs.target }}"
           BASE="${{ steps.version.outputs.base }}"
@@ -109,6 +116,7 @@ jobs:
           echo "Inserted $TARGET section before line $LINE"
 
       - name: Commit release and docs
+        if: false
         run: |
           TARGET="${{ steps.version.outputs.target }}"
 
@@ -158,6 +166,7 @@ jobs:
           git push origin HEAD
 
       - name: Tag and push (PAT triggers build-release.yml)
+        if: false
         run: |
           TAG="${{ steps.version.outputs.target }}"
           git tag "$TAG"
@@ -170,7 +179,7 @@ jobs:
           RELEASE_PAT: ${{ secrets.TOKEN }}
 
       - name: Bump to next dev version (optional)
-        if: ${{ inputs.next_bump != 'skip' }}
+        if: false
         run: |
           CURRENT="${{ steps.version.outputs.target }}"
           MAJOR=$(echo "$CURRENT" | cut -d. -f1)

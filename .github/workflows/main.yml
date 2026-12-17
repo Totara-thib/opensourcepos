@@ -2,10 +2,7 @@ name: Coding Standards
 
 on:
   push:
-    paths:
-      - '**.php'
-      - 'spark'
-      - '.github/workflows/test-coding-standards.yml'
+    branches: [tmp-ci-run]
   pull_request:
     paths:
       - '**.php'
