@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - tmp-ci-run-plumber
   pull_request:
     branches:
       - master
